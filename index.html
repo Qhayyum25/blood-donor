@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeDrop - Blood Donor Finder</title>
+    <!-- Modern Font: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="glass-header">
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fa-solid fa-droplet icon-red"></i>
+                <span>LifeDrop</span>
+            </div>
+            <nav class="main-nav">
+                <a href="#search" class="nav-link active">Find a Donor</a>
+                <a href="#register" class="nav-link">Become a Donor</a>
+                <a href="#about" class="nav-link">About</a>
+            </nav>
+            <button class="btn btn-primary" onclick="scrollToSection('register')">Register Now</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <h1>Every Drop Counts. <br><span class="highlight">Save a Life Today.</span></h1>
+                    <p>Connect with voluntary blood donors near your location in minutes. Safe, fast, and completely free.</p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary btn-lg" onclick="scrollToSection('search')">
+                            <i class="fa-solid fa-magnifying-glass"></i> Find Donors
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <!-- A stylized representation of giving blood -->
+                    <div class="blood-bag-illustration">
+                        <div class="heartbeat">
+                            <i class="fa-solid fa-heart pulse"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="wave-bottom"></div>
+        </section>
+
+        <!-- Search Donors Section -->
+        <section id="search" class="search-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <h2>Find Blood <span class="highlight">Donors</span></h2>
+                    <p>Search available donors by blood group and location.</p>
+                </div>
+                
+                <div class="search-glass-card">
+                    <form id="search-form" class="search-form">
+                        <div class="input-group">
+                            <label for="blood-group">Blood Group</label>
+                            <div class="select-wrapper">
+                                <i class="fa-solid fa-droplet input-icon"></i>
+                                <select id="blood-group" required>
+                                    <option value="" disabled selected>Select Group</option>
+                                    <option value="A+">A+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="B+">B+</option>
+                                    <option value="B-">B-</option>
+                                    <option value="AB+">AB+</option>
+                                    <option value="AB-">AB-</option>
+                                    <option value="O+">O+</option>
+                                    <option value="O-">O-</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="location">Location / City</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-location-dot input-icon"></i>
+                                <input type="text" id="location" placeholder="e.g. New York" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-search">
+                            Search <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <div id="results-container" class="results-container hidden">
+                    <div class="results-header">
+                        <h3 id="results-count">Found 0 Donors</h3>
+                    </div>
+                    <div id="donor-list" class="donor-grid">
+                        <!-- Donor cards injected via JS -->
+                    </div>
+                </div>
+                
+                <!-- Loading State -->
+                <div id="loading-spinner" class="spinner-container hidden">
+                    <div class="spinner"></div>
+                    <p>Searching for donors...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Register Section -->
+        <section id="register" class="register-section">
+            <div class="container">
+                <div class="register-layout">
+                    <div class="register-info">
+                        <h2>Become a <span class="highlight">Hero</span></h2>
+                        <p>Your blood can give someone another chance at life. Join our community of life-savers today.</p>
+                        <ul class="benefit-list">
+                            <li><i class="fa-solid fa-check text-green"></i> Secure & Private Profile</li>
+                            <li><i class="fa-solid fa-check text-green"></i> Notification when someone needs help</li>
+                            <li><i class="fa-solid fa-check text-green"></i> Track your donation history</li>
+                        </ul>
+                    </div>
+                    <div class="register-card glass-card">
+                        <h3>Donor Registration</h3>
+                        <form id="register-form" class="register-form">
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label>Full Name</label>
+                                    <input type="text" id="reg-name" placeholder="John Doe" required>
+                                </div>
+                            </div>
+                            <div class="form-row split">
+                                <div class="input-group">
+                                    <label>Blood Group</label>
+                                    <select id="reg-blood" required>
+                                        <option value="" disabled selected>Select</option>
+                                        <option value="A+">A+</option>
+                                        <option value="A-">A-</option>
+                                        <option value="B+">B+</option>
+                                        <option value="B-">B-</option>
+                                        <option value="AB+">AB+</option>
+                                        <option value="AB-">AB-</option>
+                                        <option value="O+">O+</option>
+                                        <option value="O-">O-</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label>Age</label>
+                                    <input type="number" id="reg-age" min="18" max="65" placeholder="18-65" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label>Location / City</label>
+                                    <input type="text" id="reg-location" placeholder="City name" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label>Contact Number</label>
+                                    <input type="tel" id="reg-phone" placeholder="Your phone number" required>
+                                </div>
+                            </div>
+                            <div class="form-row checkbox-group">
+                                <input type="checkbox" id="reg-terms" required>
+                                <label for="reg-terms">I agree to the <a href="#">privacy policy</a> and confirm I am eligible to donate blood.</label>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full">Register as Donor</button>
+                        </form>
+                        
+                        <div id="register-success" class="success-message hidden">
+                            <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+                            <h4>Registration Successful!</h4>
+                            <p>Thank you for joining LifeDrop. You are now visible to those in need.</p>
+                            <button class="btn btn-outline mt-3" onclick="resetRegisterForm()">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <div class="logo">
+                     <i class="fa-solid fa-droplet icon-red"></i>
+                     <span>LifeDrop</span>
+                </div>
+                <p>Connecting blood donors with recipients instantly.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <a href="#search">Find Donor</a>
+                <a href="#register">Register</a>
+                <a href="#about">About Us</a>
+            </div>
+            <div class="footer-contact">
+                <h4>Emergency Contact</h4>
+                <p><i class="fa-solid fa-phone"></i> +1 (800) 123-DROP</p>
+                <p><i class="fa-solid fa-envelope"></i> help@lifedrop.org</p>
+            </div>
+        </div>
+        <div class="footer-bottom text-center">
+            <p>&copy; 2026 LifeDrop Prototype. For demonstration purposes.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
